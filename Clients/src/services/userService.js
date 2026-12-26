@@ -1,15 +1,9 @@
 import axios from "axios";
-import { registerUser } from "../../../Server/src/controllers/userController";
-// API service for 
-// User-related operations: update goals, get level info, get leaderboard
-// When user updates goals, we also want to update their level and experience based on the new goals
-
 /**
  * User API Service
  * Centralized place for all user-related API calls
+ * Use /api during development (proxied), full URL in production
  */
-
-// Use /api during development (proxied), full URL in production
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
 export const Api_Axios = axios.create({

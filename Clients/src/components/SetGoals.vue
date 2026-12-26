@@ -1,12 +1,12 @@
 <script setup>
 // component simply renders the goal form; visibility is controlled by the parent
 import { ref, computed } from 'vue';
-import userService from '../services/userService.js';
-import { VueDatePicker } from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css';
+import { VueDatePicker } from '@vuepic/vue-datepicker';
+import userService from '../services/userService.js';
 
 
-const userGoals = ref({
+const userGoal = ref({
   Goal: '',
   ReminderDate: null,
   ReminderTime: '',
@@ -15,16 +15,16 @@ const userGoals = ref({
 });
 
 const previewReminder = computed(() => {
-  if (!userGoals.value.ReminderDate) return 'none';
-  const d = new Date(userGoals.value.ReminderDate);
-  const time = userGoals.value.ReminderTime || d.toLocaleTimeString();
+  if (!userGoal.value.ReminderDate) return 'none';
+  const d = new Date(userGoal.value.ReminderDate);
+  const time = userGoal.value.ReminderTime || d.toLocaleTimeString();
   return `${d.toLocaleDateString()} ${time}`;
 });
 
 const previewDeadline = computed(() => {
   if (!userGoals.value.DeadlineDate) return 'none';
-  const d = new Date(userGoals.value.DeadlineDate);
-  const time = userGoals.value.DeadlineTime || d.toLocaleTimeString();
+  const d = new Date(userGoal.value.DeadlineDate);
+  const time = userGoal.value.DeadlineTime || d.toLocaleTimeString();
   return `${d.toLocaleDateString()} ${time}`;
 });
 
@@ -77,7 +77,7 @@ const formHandler = async () => {
 <template>
   <div
     class="bg-gray-500 flex flex-col rounded-2xl m-4 p-4"
-    name="user_Goals"
+    name="user-goal"
     id="userGoals"
   >
     <h2 class="text-2xl text-center text-slate-200">SET YOUR GOALS</h2>
@@ -88,7 +88,7 @@ const formHandler = async () => {
         <label for="example" id="example" class="justify-center text-slate-200/40 text-lg">Example: Improve Awareness</label>
 
         <input
-          v-model="userGoals.Goal"
+          v-model="userGoal.Goal"
           id="goalsInput"
           type="text"
           placeholder="Add Your Goals Here..."
@@ -99,7 +99,7 @@ const formHandler = async () => {
         <label for="Reminder" id="Reminder" class="text-white text-lg">Reminder</label>
         <div class="w-full m-4">
           <VueDatePicker
-            v-model="userGoals.ReminderDate"
+            v-model="userGoal.ReminderDate"
             :enable-time="false"
             :format="'yyyy-MM-dd'"
             :min-date="new Date()"
